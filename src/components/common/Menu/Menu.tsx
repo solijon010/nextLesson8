@@ -1,61 +1,48 @@
-'use client'
+"use client";
 
-import { Button } from '@/components/ui/button'
-import { log } from 'console'
-import {
-  ChartNoAxesCombined,
-  DoorOpen,
-  Gamepad,
-  LucideIcon,
-} from 'lucide-react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { ChartNoAxesColumn, DoorOpen, LucideIcon } from "lucide-react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { Button } from "@/components/ui/button"
 
-interface MenuItem {
-  text: string
-  href: string
-  icon: LucideIcon
+interface Menuitem {
+    text: string
+    href: string
+    icon: LucideIcon
 }
 
-const menu: MenuItem[] = [
-  {
-    text: 'Asosiy',
-    href: '/dashboard',
-    icon: ChartNoAxesCombined,
-  },
-  {
-    text: 'Xonalar',
-    href: '/dashboard/rooms',
-    icon: DoorOpen,
-  },
+const menu: Menuitem[] = [
+    {
+        text: "Asosiy",
+        href: "/dashboard",
+        icon: ChartNoAxesColumn
+    },
+    {
+        text: "Xonalar",
+        href: "/dashboard/rooms",
+        icon: DoorOpen
+    }
 ]
 
 function Menu() {
-  const pathname = usePathname()
-
+    const pathname = usePathname()
+    
   return (
-    <div>
-      <nav>
-        <ul className=" flex flex-col gap-2">
-          {menu.map(menuItem => {
-            let Icon = menuItem.icon
-            return (
-              <li key={menuItem.href}>
-                <Link href={menuItem.href}>
-                  <Button
-                    className=" w-full justify-start"
-                    variant={pathname == menuItem.href ? "default" :'outline'}
-                  >
-                    <Icon />
-                    <span>{menuItem.text}</span>
-                  </Button>
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </nav>
-    </div>
+    <nav>
+              <ul className="flex flex-col gap-1.5">
+                  {menu.map(menuitem => {
+                      let Icon = menuitem.icon
+                      return <li key={menuitem.href}>
+                          <Link href={menuitem.href}>
+                              <Button className="w-full justify-start" variant={pathname == menuitem.href ? "default" : "outline"}>
+                                <Icon />
+                                <span>{ menuitem.text }</span>
+                              </Button>
+                          </Link>
+                      </li>
+                  })}
+              </ul>
+          </nav>
   )
 }
 
