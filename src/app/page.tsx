@@ -1,15 +1,13 @@
-import { User } from 'lucide-react'
-import { redirect } from 'next/navigation'
+import { redirect } from "next/navigation"
 
 function App() {
+  
   const user = true
-
   if (user) {
-    redirect('/dashboard')
+    redirect("/dashboard")
   }
-  redirect('/auth/login')
 
-  return <div>App</div>
+  redirect("/auth/login")
 }
 
 export default App

@@ -1,28 +1,29 @@
-import type { Metadata } from 'next'
-import { Poppins } from 'next/font/google'
-import './globals.css'
-import { SiAmazongames } from 'react-icons/si'
+import type { Metadata } from "next";
+import { Poppins } from "next/font/google";
+import "./globals.css";
+import { ThemeProvider } from "@/components/common/ThemeProvider/ThemeProvider";
 
 const poppins = Poppins({
-  variable: '--font-poppins',
-  weight: ['400'],
+  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
 })
 
 export const metadata: Metadata = {
-  title: 'Game club',
-  description: 'Game club - crm dashbord system ',
+  title: "Game club",
+  description: "game club - crm, dashboard system",
 }
-
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${poppins.variable}  antialiased  w-full  h-screen  `}>
-        {children}
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={`${poppins.className} antialiased w-full h-screen`}
+      >
+        <ThemeProvider attribute={"class"} defaultTheme="light" disableTransitionOnChange>{children}</ThemeProvider>
       </body>
     </html>
-  )
+  );
 }
